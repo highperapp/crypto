@@ -1,0 +1,43 @@
+[package]
+name = "highper-crypto"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "highper_crypto"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+libc = { workspace = true }
+
+# Crypto dependencies
+sha2 = { workspace = true }
+hmac = { workspace = true }
+argon2 = { workspace = true }
+rand = { workspace = true }
+uuid = { workspace = true }
+aes-gcm = { workspace = true }
+
+# Additional crypto
+blake3 = "1.5"
+ed25519-dalek = "2.0"
+x25519-dalek = "2.0"
+chacha20poly1305 = "0.10"
+
+# Base64 encoding
+base64 = "0.21"
+
+# Secure random
+getrandom = "0.2"
+
+[features]
+default = ["aes", "chacha20", "argon2", "ed25519"]
+aes = ["aes-gcm"]
+chacha20 = ["chacha20poly1305"]
+argon2 = ["argon2"]
+ed25519 = ["ed25519-dalek"]
+x25519 = ["x25519-dalek"]

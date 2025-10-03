@@ -1,0 +1,117 @@
+{
+    "name": "highperapp/crypto",
+    "description": "Enterprise-grade cryptographic library with OWASP A02 compliance, FIPS 140-2 support, and advanced security features",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "crypto",
+        "encryption",
+        "security",
+        "enterprise",
+        "owasp",
+        "fips",
+        "tls",
+        "ssl",
+        "key-management",
+        "compliance",
+        "audit",
+        "jwt",
+        "paseto",
+        "oauth",
+        "hashing",
+        "amphp",
+        "async"
+    ],
+    "authors": [
+        {
+            "name": "HighPerApp Team",
+            "email": "raghuveer.dendukuri@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3|^8.4",
+        "amphp/amp": "^3.0",
+        "amphp/process": "^2.0",
+        "amphp/http-client": "^5.0",
+        "firebase/php-jwt": "^6.0",
+        "paragonie/paseto": "^3.1",
+        "paragonie/constant_time_encoding": "^2.6",
+        "paragonie/halite": "^5.1",
+        "league/oauth2-server": "^8.5",
+        "league/oauth2-client": "^2.7",
+        "psr/log": "^3.0",
+        "psr/http-message": "^2.0",
+        "ext-sodium": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "amphp/phpunit-util": "^3.0"
+    },
+    "suggest": {
+        "ext-libsodium": "For better cryptographic performance and modern cryptographic primitives",
+        "paragonie/csp-builder": "For Content Security Policy management",
+        "symfony/cache": "For OAuth token caching",
+        "predis/predis": "For Redis-based OAuth token storage",
+        "ext-gmp": "For enhanced cryptographic computations",
+        "phpseclib/phpseclib": "For additional cryptographic algorithms",
+        "hashicorp/vault-php": "For Vault integration and enterprise key management"
+    },
+    "autoload": {
+        "psr-4": {
+            "HighPerApp\\HighPer\\Crypto\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HighPerApp\\HighPer\\Crypto\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-coverage": "phpunit --coverage-html coverage",
+        "security-audit": "php bin/security-audit.php",
+        "key-rotation": "php bin/key-rotation.php",
+        "compliance-check": "php bin/compliance-check.php"
+    },
+    "extra": {
+        "roadmap": {
+            "post-quantum-cryptography": "Future support planned when NIST standards are finalized and library implementations become stable",
+            "note": "Current implementation uses industry-standard algorithms (AES-256-GCM, ChaCha20-Poly1305) that are secure against classical attacks"
+        },
+        "features": [
+            "OWASP A02 Cryptographic Failures Protection",
+            "FIPS 140-2 Level 1-3 Compliance Support",
+            "Enterprise Key Management with Lifecycle Management",
+            "TLS/SSL Certificate Validation",
+            "Hardware Security Module (HSM) Integration",
+            "HashiCorp Vault Enterprise Integration",
+            "Secure Memory Management with Auto-Cleanup",
+            "Comprehensive Audit Logging and Performance Monitoring",
+            "FIPS-Approved Algorithms (AES-256-GCM, RSA-4096, ECDSA-P384)",
+            "Dynamic Key Generation with High Entropy Sources",
+            "Secure Key Caching with TTL Management",
+            "Digital Signature Operations with FIPS Compliance",
+            "Multiple Vault Authentication Methods (Token, UserPass, LDAP, AWS, Azure, GCP)",
+            "Dynamic Secrets Generation for Databases and Cloud Services",
+            "Encryption as a Service (Transit Engine)",
+            "PKI Certificate Management",
+            "High Availability and Disaster Recovery Support"
+        ],
+        "compliance": {
+            "owasp": [
+                "A02"
+            ],
+            "standards": [
+                "FIPS 140-2",
+                "Common Criteria"
+            ],
+            "certifications": [
+                "SOC 2",
+                "ISO 27001"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
